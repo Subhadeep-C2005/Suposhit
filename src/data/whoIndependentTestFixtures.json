@@ -1,0 +1,313 @@
+[
+  {
+    "id": "WHO-2006-WFA-BOY-M0-SD0-EXACT",
+    "description": "WHO 2006 Standards - Boys 0m (Birth) Exact Median Weight M (3.3464 kg)",
+    "indicator": "WFA",
+    "sex": "male",
+    "ageMonths": 0,
+    "measure": 3.3464,
+    "measureUnit": "kg",
+    "expected": {
+      "available": true,
+      "zScore": 0.0,
+      "referenceName": "WHO Child Growth Standards 2006"
+    },
+    "toleranceSD": 0.02,
+    "citation": "WHO Child Growth Standards (2006) - wfa_boys_0-to-5-years_zscores.xlsx, Month 0 LMS (M=3.3464)"
+  },
+  {
+    "id": "WHO-2006-WFA-BOY-M0-SD0-ROUNDED",
+    "description": "WHO 2006 Standards - Boys 0m (Birth) Published Rounded Median Weight (3.3 kg)",
+    "indicator": "WFA",
+    "sex": "male",
+    "ageMonths": 0,
+    "measure": 3.3,
+    "measureUnit": "kg",
+    "expected": {
+      "available": true,
+      "zScore": -0.1,
+      "referenceName": "WHO Child Growth Standards 2006"
+    },
+    "toleranceSD": 0.05,
+    "citation": "WHO Child Growth Standards (2006) - wfa_boys_0-to-5-years_zscores.xlsx, Month 0 (Published SD0=3.3)"
+  },
+  {
+    "id": "WHO-2006-WFA-BOY-M12-SD0",
+    "description": "WHO 2006 Standards - Boys 12m Median Weight (SD0 = 9.6 kg)",
+    "indicator": "WFA",
+    "sex": "male",
+    "ageMonths": 12,
+    "measure": 9.6,
+    "measureUnit": "kg",
+    "expected": {
+      "available": true,
+      "zScore": 0.0,
+      "referenceName": "WHO Child Growth Standards 2006"
+    },
+    "toleranceSD": 0.06,
+    "citation": "WHO Child Growth Standards (2006) - wfa_boys_0-to-5-years_zscores.xlsx, Month 12"
+  },
+  {
+    "id": "WHO-2006-WFA-BOY-M12-SD2NEG",
+    "description": "WHO 2006 Standards - Boys 12m Moderate Underweight Cutoff (SD2neg = 7.7 kg)",
+    "indicator": "WFA",
+    "sex": "male",
+    "ageMonths": 12,
+    "measure": 7.7,
+    "measureUnit": "kg",
+    "expected": {
+      "available": true,
+      "zScore": -2.0,
+      "referenceName": "WHO Child Growth Standards 2006"
+    },
+    "toleranceSD": 0.08,
+    "citation": "WHO Child Growth Standards (2006) - wfa_boys_0-to-5-years_zscores.xlsx, Month 12"
+  },
+  {
+    "id": "WHO-2006-WFA-BOY-M12-SD3NEG",
+    "description": "WHO 2006 Standards - Boys 12m Severe Underweight Cutoff (SD3neg = 6.9 kg)",
+    "indicator": "WFA",
+    "sex": "male",
+    "ageMonths": 12,
+    "measure": 6.9,
+    "measureUnit": "kg",
+    "expected": {
+      "available": true,
+      "zScore": -3.0,
+      "referenceName": "WHO Child Growth Standards 2006"
+    },
+    "toleranceSD": 0.08,
+    "citation": "WHO Child Growth Standards (2006) - wfa_boys_0-to-5-years_zscores.xlsx, Month 12"
+  },
+  {
+    "id": "WHO-2006-WFA-BOY-M24-SD0",
+    "description": "WHO 2006 Standards - Boys 24m Median Weight (SD0 = 12.2 kg)",
+    "indicator": "WFA",
+    "sex": "male",
+    "ageMonths": 24,
+    "measure": 12.2,
+    "measureUnit": "kg",
+    "expected": {
+      "available": true,
+      "zScore": 0.0,
+      "referenceName": "WHO Child Growth Standards 2006"
+    },
+    "toleranceSD": 0.05,
+    "citation": "WHO Child Growth Standards (2006) - wfa_boys_0-to-5-years_zscores.xlsx, Month 24"
+  },
+  {
+    "id": "WHO-2006-WFA-BOY-M60-SD0",
+    "description": "WHO 2006 Standards - Boys 60m (5.0y) Median Weight (SD0 = 18.3 kg)",
+    "indicator": "WFA",
+    "sex": "male",
+    "ageMonths": 60,
+    "measure": 18.3,
+    "measureUnit": "kg",
+    "expected": {
+      "available": true,
+      "zScore": 0.0,
+      "referenceName": "WHO Child Growth Standards 2006"
+    },
+    "toleranceSD": 0.05,
+    "citation": "WHO Child Growth Standards (2006) - wfa_boys_0-to-5-years_zscores.xlsx, Month 60"
+  },
+  {
+    "id": "WHO-2006-HFA-BOY-M12-SD0",
+    "description": "WHO 2006 Standards - Boys 12m Median Recumbent Length (SD0 = 75.7 cm)",
+    "indicator": "HFA",
+    "sex": "male",
+    "ageMonths": 12,
+    "measure": 75.7,
+    "measureUnit": "cm",
+    "expected": {
+      "available": true,
+      "zScore": 0.0,
+      "referenceName": "WHO Child Growth Standards 2006"
+    },
+    "toleranceSD": 0.05,
+    "citation": "WHO Child Growth Standards (2006) - lhfa_boys_0-to-2-years_zscores.xlsx, Month 12"
+  },
+  {
+    "id": "WHO-2006-HFA-BOY-M12-SD2NEG",
+    "description": "WHO 2006 Standards - Boys 12m Moderate Stunting Cutoff (SD2neg = 71.0 cm)",
+    "indicator": "HFA",
+    "sex": "male",
+    "ageMonths": 12,
+    "measure": 71.0,
+    "measureUnit": "cm",
+    "expected": {
+      "available": true,
+      "zScore": -2.0,
+      "referenceName": "WHO Child Growth Standards 2006"
+    },
+    "toleranceSD": 0.05,
+    "citation": "WHO Child Growth Standards (2006) - lhfa_boys_0-to-2-years_zscores.xlsx, Month 12"
+  },
+  {
+    "id": "WHO-2006-HFA-BOY-M24-STANDING-SD0",
+    "description": "WHO 2006 Standards - Boys 24m Median Standing Height (SD0 = 87.1 cm)",
+    "indicator": "HFA",
+    "sex": "male",
+    "ageMonths": 24,
+    "measure": 87.1,
+    "measureUnit": "cm",
+    "expected": {
+      "available": true,
+      "zScore": 0.0,
+      "referenceName": "WHO Child Growth Standards 2006"
+    },
+    "toleranceSD": 0.05,
+    "citation": "WHO Child Growth Standards (2006) - lhfa_boys_2-to-5-years_zscores.xlsx, Month 24"
+  },
+  {
+    "id": "WHO-2006-BAZ-BOY-M12-SD0",
+    "description": "WHO 2006 Standards - Boys 12m Median BMI-for-Age (SD0 = 16.8 kg/m²)",
+    "indicator": "BAZ",
+    "sex": "male",
+    "ageMonths": 12,
+    "measure": 16.8,
+    "measureUnit": "kg/m²",
+    "expected": {
+      "available": true,
+      "zScore": 0.0,
+      "referenceName": "WHO Child Growth Standards 2006"
+    },
+    "toleranceSD": 0.05,
+    "citation": "WHO Child Growth Standards (2006) - bmi_boys_0-to-2-years_zcores.xlsx, Month 12"
+  },
+  {
+    "id": "WHO-2007-HFA-BOY-M120-SD0",
+    "description": "WHO 2007 Reference - Boys 120m (10y) Median Standing Height (SD0 = 137.78 cm)",
+    "indicator": "HFA",
+    "sex": "male",
+    "ageMonths": 120,
+    "measure": 137.78,
+    "measureUnit": "cm",
+    "expected": {
+      "available": true,
+      "zScore": 0.0,
+      "referenceName": "WHO Growth Reference 2007"
+    },
+    "toleranceSD": 0.05,
+    "citation": "WHO Growth Reference (2007) - hfa-boys-z-who-2007-exp.xlsx / hfawho2007.txt, Month 120"
+  },
+  {
+    "id": "WHO-2007-BAZ-BOY-M120-SD0",
+    "description": "WHO 2007 Reference - Boys 120m (10y) Median BMI-for-Age (SD0 = 16.44 kg/m²)",
+    "indicator": "BAZ",
+    "sex": "male",
+    "ageMonths": 120,
+    "measure": 16.44,
+    "measureUnit": "kg/m²",
+    "expected": {
+      "available": true,
+      "zScore": 0.0,
+      "referenceName": "WHO Growth Reference 2007"
+    },
+    "toleranceSD": 0.05,
+    "citation": "WHO Growth Reference (2007) - bmi-boys-z-who-2007-exp.xlsx / bfawho2007.txt, Month 120"
+  },
+  {
+    "id": "WHO-2007-WFA-BOY-M72-SD0",
+    "description": "WHO 2007 Reference - Boys 72m (6y) Median Weight (SD0 = 20.51 kg)",
+    "indicator": "WFA",
+    "sex": "male",
+    "ageMonths": 72,
+    "measure": 20.51,
+    "measureUnit": "kg",
+    "expected": {
+      "available": true,
+      "zScore": 0.0,
+      "referenceName": "WHO Growth Reference 2007"
+    },
+    "toleranceSD": 0.05,
+    "citation": "WHO Growth Reference (2007) - wfawho2007.txt, Month 72"
+  },
+  {
+    "id": "RESTRICTION-WFH-ABOVE-60M",
+    "description": "Age Restriction Check - WFH strictly discontinued beyond 60 completed months",
+    "indicator": "WFH",
+    "sex": "male",
+    "ageMonths": 61,
+    "statureCm": 110.0,
+    "measure": 18.0,
+    "measureUnit": "kg",
+    "expected": {
+      "available": false,
+      "reasonContains": "discontinued beyond 60 completed months"
+    },
+    "citation": "WHO Child Growth Standards Guidelines & Anthro Reference Specifications"
+  },
+  {
+    "id": "RESTRICTION-WFA-ABOVE-120M",
+    "description": "Age Restriction Check - WFA strictly discontinued beyond 120 completed months (10 years)",
+    "indicator": "WFA",
+    "sex": "female",
+    "ageMonths": 121,
+    "measure": 34.0,
+    "measureUnit": "kg",
+    "expected": {
+      "available": false,
+      "reasonContains": "not recommended beyond 120 completed months"
+    },
+    "citation": "WHO 2007 Reference Guidelines (de Onis et al. 2007) & AnthroPlus Protocol"
+  },
+  {
+    "id": "CONVENTION-INFANT-STANDING-ADJUSTMENT",
+    "description": "Measurement Convention Check - Infant <24m measured standing upright gets +0.7cm adjustment",
+    "type": "convention",
+    "ageMonths": 16,
+    "recordedHeightCm": 80.0,
+    "recordedMethod": "Standing",
+    "expected": {
+      "adjusted": true,
+      "adjustmentCm": 0.7,
+      "effectiveHeightCm": 80.7,
+      "adjustmentType": "STANDING_TO_LENGTH"
+    },
+    "citation": "WHO Training Course on Child Growth Assessment (2008), Module B, p. 11"
+  },
+  {
+    "id": "CONVENTION-CHILD-RECUMBENT-ADJUSTMENT",
+    "description": "Measurement Convention Check - Child >=24m measured lying recumbent gets -0.7cm adjustment",
+    "type": "convention",
+    "ageMonths": 36,
+    "recordedHeightCm": 96.0,
+    "recordedMethod": "Recumbent",
+    "expected": {
+      "adjusted": true,
+      "adjustmentCm": -0.7,
+      "effectiveHeightCm": 95.3,
+      "adjustmentType": "LENGTH_TO_STANDING"
+    },
+    "citation": "WHO Training Course on Child Growth Assessment (2008), Module B, p. 11"
+  },
+  {
+    "id": "EXTREME-TAIL-WFA-UNDER-3SD",
+    "description": "Extreme Tail Adjustment Check - Under-5 Boy age 12m severe wasting tail (z < -3.0)",
+    "type": "extremeTail",
+    "indicator": "WFA",
+    "sex": "male",
+    "ageMonths": 12,
+    "measure": 5.5,
+    "expected": {
+      "zLessThan": -3.0,
+      "isFinite": true
+    },
+    "citation": "WHO Anthro compute_zscore_adjusted formula (Chap_7.pdf / z-score-helper.R)"
+  },
+  {
+    "id": "EXTREME-TAIL-WFA-OVER-3SD",
+    "description": "Extreme Tail Adjustment Check - Under-5 Boy age 12m severe high weight tail (z > +3.0)",
+    "type": "extremeTail",
+    "indicator": "WFA",
+    "sex": "male",
+    "ageMonths": 12,
+    "measure": 16.5,
+    "expected": {
+      "zGreaterThan": 3.0,
+      "isFinite": true
+    },
+    "citation": "WHO Anthro compute_zscore_adjusted formula (Chap_7.pdf / z-score-helper.R)"
+  }
+]

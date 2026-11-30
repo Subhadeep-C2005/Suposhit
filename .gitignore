@@ -1,23 +1,31 @@
+# Logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+# Dependencies
+node_modules
+**/node_modules/
+dist
+dist-ssr
+*.local
 
 # Environment variables and secrets
 .env
 .env.*
+.env*.local
 !.env.example
 database/.env
-
-# Dependencies
-node_modules/
-**/node_modules/
 
 # Python cache and environments
 __pycache__/
 *.py[cod]
 .venv/
 venv/
-
-# macOS files
-.DS_Store
-**/.DS_Store
 
 # Generated model files
 *.pkl
@@ -29,5 +37,18 @@ venv/
 # Jupyter
 .ipynb_checkpoints/
 
-# Logs
-*.log
+# Editor and OS directories
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store
+**/.DS_Store
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# Temporary test artifacts and browser profiles
+scratch/chrome_*/
+temp_who_raw/
