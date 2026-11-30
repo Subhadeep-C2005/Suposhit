@@ -1,0 +1,33 @@
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+database/.env
+
+# Dependencies
+node_modules/
+**/node_modules/
+
+# Python cache and environments
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# macOS files
+.DS_Store
+**/.DS_Store
+
+# Generated model files
+*.pkl
+*.joblib
+*.h5
+*.keras
+*.onnx
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Logs
+*.log

@@ -1,0 +1,12 @@
+
+child_id,age_months,gender,height_cm,weight_kg,muac_cm
+CH001,12,Male,75,9.2,13.5
+CH002,18,Female,79,9.8,13.2
+CH003,24,Male,85,11.5,14.0
+CH004,30,Female,88,11.8,13.8
+CH005,36,Male,95,13.5,14.5
+CH006,42,Female,98,14.0,14.2
+CH007,48,Male,102,15.5,15.0
+CH008,54,Female,105,16.0,14.8
+CH009,60,Male,110,18.0,15.2
+CH010,66,Female,113,19.0,15.5
