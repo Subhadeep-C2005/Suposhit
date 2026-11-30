@@ -42,8 +42,24 @@ def calculate_baz(age_months, gender, weight_kg, height_cm):
         # Remove weekly infant records.
         data = data[data["Month"].notna()]
 
+        # Select the correct WHO age-specific reference.
+        if age_months < 24:
+            reference_file = "0-to-2-years"
+        else:
+            reference_file = "2-to-5-years"
+
+        data = data[
+            data["source_file"].str.contains(
+                reference_file,
+                na=False
+            )
+        ]
+
     else:
         data = pd.read_csv(WHO_2007_FILE)
+
+        # Keep WHO 2007 z-score reference rows.
+        data = data[data["SD3neg"].notna()]
 
     reference = data[
         (data["Month"] == age_months) &
@@ -83,6 +99,7 @@ def calculate_baz(age_months, gender, weight_kg, height_cm):
 
 
 if __name__ == "__main__":
+
     bmi = calculate_bmi(11.5, 85)
 
     baz = calculate_baz(
