@@ -1,0 +1,145 @@
+{
+	"info": {
+		"_postman_id": "suposhit-collection-2026",
+		"name": "SUPOSHIT Backend APIs",
+		"description": "Smart Nutrition and Growth Monitoring APIs for Anganwadi and School Children",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "1. Health Check",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{baseUrl}}/health",
+					"host": ["{{baseUrl}}"],
+					"path": ["health"]
+				}
+			}
+		},
+		{
+			"name": "2. Auth - Register",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"name\": \"Puspanjali Jena\",\n  \"email\": \"puspa.aww@odisha.gov.in\",\n  \"password\": \"SecurePass123!\",\n  \"role\": \"centre_worker\",\n  \"phone\": \"9876543210\"\n}"
+				},
+				"url": {
+					"raw": "{{baseUrl}}/api/v1/auth/register",
+					"host": ["{{baseUrl}}"],
+					"path": ["api", "v1", "auth", "register"]
+				}
+			}
+		},
+		{
+			"name": "3. Auth - Login",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"email\": \"puspa.aww@odisha.gov.in\",\n  \"password\": \"SecurePass123!\"\n}"
+				},
+				"url": {
+					"raw": "{{baseUrl}}/api/v1/auth/login",
+					"host": ["{{baseUrl}}"],
+					"path": ["api", "v1", "auth", "login"]
+				}
+			}
+		},
+		{
+			"name": "4. Children - Register Child",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					},
+					{
+						"key": "Authorization",
+						"value": "Bearer {{accessToken}}"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"childId\": \"OD-MB-2026-0042\",\n  \"firstName\": \"Soumya\",\n  \"lastName\": \"Das\",\n  \"gender\": \"male\",\n  \"dateOfBirth\": \"2024-11-01\",\n  \"guardianName\": \"Ramesh Das\",\n  \"guardianPhone\": \"9437000000\",\n  \"address\": \"Baripada Ward 4\"\n}"
+				},
+				"url": {
+					"raw": "{{baseUrl}}/api/v1/children",
+					"host": ["{{baseUrl}}"],
+					"path": ["api", "v1", "children"]
+				}
+			}
+		},
+		{
+			"name": "5. Measurements - Submit & Calculate WHO Z-Scores",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					},
+					{
+						"key": "Authorization",
+						"value": "Bearer {{accessToken}}"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"heightCm\": 87.0,\n  \"weightKg\": 12.1,\n  \"muacMm\": 145,\n  \"measurementMethod\": \"standing\",\n  \"clientUuid\": \"uuid-12345-offline\"\n}"
+				},
+				"url": {
+					"raw": "{{baseUrl}}/api/v1/children/{{childMongoId}}/measurements",
+					"host": ["{{baseUrl}}"],
+					"path": ["api", "v1", "children", "{{childMongoId}}", "measurements"]
+				}
+			}
+		},
+		{
+			"name": "6. Analytics - Dashboard Metrics",
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "Bearer {{accessToken}}"
+					}
+				],
+				"url": {
+					"raw": "{{baseUrl}}/api/v1/analytics/dashboard",
+					"host": ["{{baseUrl}}"],
+					"path": ["api", "v1", "analytics", "dashboard"]
+				}
+			}
+		}
+	],
+	"variable": [
+		{
+			"key": "baseUrl",
+			"value": "http://localhost:5000"
+		},
+		{
+			"key": "accessToken",
+			"value": ""
+		},
+		{
+			"key": "childMongoId",
+			"value": ""
+		}
+	]
+}
