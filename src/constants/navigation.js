@@ -22,7 +22,7 @@ import {
   BookOpen,
   Layers,
 } from 'lucide-react';
-import { ROLES } from './roles';
+import { ROLES } from './roles.js';
 
 /**
  * Navigation items tailored for each of the 5 system roles

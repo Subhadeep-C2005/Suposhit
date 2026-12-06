@@ -21,6 +21,30 @@ export const useAuthStore = create((set, get) => ({
   error: null,
 
   /**
+   * Execute registration against the auth service (mock or real)
+   */
+  register: async (registrationData) => {
+    set({ isLoading: true, error: null });
+    try {
+      const response = await authService.register(registrationData);
+      set({ isLoading: false, error: null });
+      return response;
+    } catch (err) {
+      const rawMessage = err?.data?.message || err?.message;
+      const errorMessage =
+        rawMessage === 'Failed to fetch'
+          ? 'Unable to connect to registration server. Please verify network or try again later.'
+          : rawMessage ||
+            'Registration submission failed. Please check your information and try again.';
+      set({
+        isLoading: false,
+        error: errorMessage,
+      });
+      throw err;
+    }
+  },
+
+  /**
    * Execute login against the auth service (mock or real)
    */
   login: async ({ identifier, password, rememberMe }) => {

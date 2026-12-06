@@ -1,4 +1,4 @@
-import { APP_CONFIG } from '../constants';
+import { APP_CONFIG } from '../constants/index.js';
 
 /**
  * Standard API error wrapper

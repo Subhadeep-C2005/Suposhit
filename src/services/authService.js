@@ -1,5 +1,5 @@
-import { apiClient } from './apiClient';
-import { mockAuthService } from './mockAuthService';
+import { apiClient } from './apiClient.js';
+import { mockAuthService } from './mockAuthService.js';
 
 const TOKEN_KEY = 'suposhit_token';
 const USER_KEY = 'suposhit_user';
@@ -7,7 +7,10 @@ const USER_KEY = 'suposhit_user';
 // Set to true during Phase 3B standalone frontend development
 // Toggle to false when backend API /auth/login is deployed for team merge
 export const IS_MOCK_AUTH_ENABLED =
-  import.meta.env.VITE_USE_MOCK_AUTH === 'false' ? false : true;
+  typeof import.meta.env !== 'undefined' &&
+  import.meta.env.VITE_USE_MOCK_AUTH === 'false'
+    ? false
+    : true;
 
 /**
  * Authentication Service Facade for SUPOSHIT
@@ -17,6 +20,13 @@ export const IS_MOCK_AUTH_ENABLED =
  */
 export const authService = {
   isMockEnabled: IS_MOCK_AUTH_ENABLED,
+
+  async register(registrationData) {
+    if (this.isMockEnabled) {
+      return await mockAuthService.register(registrationData);
+    }
+    return await apiClient.post('/auth/register', registrationData);
+  },
 
   async login({ identifier, password, rememberMe = false }) {
     if (this.isMockEnabled) {

@@ -13,6 +13,8 @@ import {
   Info,
   KeyRound,
   Sparkles,
+  UserPlus,
+  LogIn,
 } from 'lucide-react';
 import { Button, Card, CardContent, Input, Label, Badge } from '../components/ui';
 import { useAuthStore } from '../store/useAuthStore';
@@ -151,6 +153,21 @@ export const LoginPage = () => {
               </p>
             </div>
 
+            {/* Auth Mode Switcher (Sign In vs Create Account) */}
+            <div className="grid grid-cols-2 p-1 bg-[#F5F7F2] rounded-xl border border-[#E8EEE6]">
+              <span className="flex items-center justify-center gap-1.5 py-2 px-3 text-xs font-semibold rounded-lg bg-white text-[#167D52] shadow-xs border border-[#E8EEE6]/60">
+                <LogIn className="w-3.5 h-3.5" />
+                <span>Sign In</span>
+              </span>
+              <Link
+                to="/register"
+                className="flex items-center justify-center gap-1.5 py-2 px-3 text-xs font-medium rounded-lg text-[#64748B] hover:text-[#132A1E] transition-colors"
+              >
+                <UserPlus className="w-3.5 h-3.5" />
+                <span>Create Account</span>
+              </Link>
+            </div>
+
             {/* Server Error Alert Banner */}
             {authError && (
               <div
@@ -287,6 +304,20 @@ export const LoginPage = () => {
               <div className="pt-1 flex items-center justify-center gap-1.5 text-[11px] text-[#64748B] text-center">
                 <ShieldCheck className="w-3.5 h-3.5 text-[#167D52] shrink-0" />
                 <span>Protected by Health Data Confidentiality Standard</span>
+              </div>
+
+              {/* Create Account Link (Phase 1 Entry Point) */}
+              <div className="pt-3 border-t border-[#E8EEE6] text-center">
+                <p className="text-xs text-[#64748B]">
+                  Don&apos;t have an authorized account yet?{' '}
+                  <Link
+                    to="/register"
+                    className="font-semibold text-[#167D52] hover:text-[#126642] hover:underline inline-flex items-center gap-1 ml-1"
+                  >
+                    <span>Create Account</span>
+                    <UserPlus className="w-3.5 h-3.5" />
+                  </Link>
+                </p>
               </div>
             </form>
 

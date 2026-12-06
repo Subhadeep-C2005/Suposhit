@@ -1,6 +1,8 @@
 import React from 'react';
 import { Routes, Route, Navigate } from 'react-router-dom';
+import LandingPage from '../pages/LandingPage';
 import LoginPage from '../pages/LoginPage';
+import RegisterPage from '../pages/RegisterPage';
 import WelcomePage from '../pages/WelcomePage';
 import PlaceholderModulePage from '../pages/PlaceholderModulePage';
 import UnauthorizedPage from '../pages/UnauthorizedPage';
@@ -12,6 +14,7 @@ import GrowthMeasurementPage from '../pages/GrowthMeasurementPage';
 import SupervisorDashboard from '../pages/SupervisorDashboard';
 import UnifiedOfflineDraftsPage from '../pages/UnifiedOfflineDraftsPage';
 import MainLayout from '../components/layout/MainLayout';
+import PublicLayout from '../components/layout/PublicLayout';
 import ProtectedRoute from './ProtectedRoute';
 import { ROLES, ROLE_LABELS } from '../constants/roles';
 import { useAuthStore } from '../store/useAuthStore';
@@ -36,14 +39,30 @@ export const AppRoutes = () => {
           isAuthenticated ? <Navigate to="/overview" replace /> : <LoginPage />
         }
       />
+      <Route
+        path="/register"
+        element={
+          isAuthenticated ? <Navigate to="/overview" replace /> : <RegisterPage />
+        }
+      />
 
-      {/* 2. Platform Public Introduction */}
+      {/* 2. Platform Public Marketing & Demonstration Website */}
       <Route
         path="/"
         element={
-          <MainLayout>
+          <PublicLayout>
+            <LandingPage />
+          </PublicLayout>
+        }
+      />
+
+      {/* Legacy Design System Showcase */}
+      <Route
+        path="/welcome"
+        element={
+          <PublicLayout>
             <WelcomePage />
-          </MainLayout>
+          </PublicLayout>
         }
       />
 
