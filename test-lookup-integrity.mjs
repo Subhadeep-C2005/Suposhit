@@ -121,12 +121,12 @@ console.log('\nTEST 2: Age-Band Matching & Exact Boundary Cases by Interval Type
   const b1m_1 = getOfficialWHOVelocityBenchmark({ daysElapsed: 30, ageMonths: 1.0, sex: 'M' });
   assert(b1m_1.isSupported === true && b1m_1.startAgeMonths === 1 && b1m_1.endAgeMonths === 2, '1-mo: Age 1.0m matches 1-2m row');
 
-  // Upper boundary of 1-month table (11-12m)
+  // Upper boundary of 1-month table (11-12m): onset age 11.x maps to 11-12m; onset age 12.0m has no 12-13m row
   const b1m_11_5 = getOfficialWHOVelocityBenchmark({ daysElapsed: 30, ageMonths: 11.5, sex: 'M' });
   assert(b1m_11_5.isSupported === true && b1m_11_5.startAgeMonths === 11 && b1m_11_5.endAgeMonths === 12, '1-mo: Age 11.5m matches 11-12m row');
 
   const b1m_12_0 = getOfficialWHOVelocityBenchmark({ daysElapsed: 30, ageMonths: 12.0, sex: 'M' });
-  assert(b1m_12_0.isSupported === true && b1m_12_0.startAgeMonths === 11 && b1m_12_0.endAgeMonths === 12, '1-mo: Exact boundary 12.0m matches final 11-12m row');
+  assert(b1m_12_0.isSupported === false && b1m_12_0.benchmark === null, '1-mo: Onset age 12.0m returns isSupported: false (last 1-mo row is 11-12m)');
 
   // OUTSIDE 1-MONTH PUBLISHED SPAN (> 12 months for 1-month intervals)
   // WHO 2009 does NOT publish 1-month intervals for > 12 months!
@@ -140,7 +140,7 @@ console.log('\nTEST 2: Age-Band Matching & Exact Boundary Cases by Interval Type
   assert(b1m_18.benchmark === null, '1-mo: Age 18.0m returns benchmark: null');
 
   // --------------------------------------------------------------------------
-  // 2-MONTH INTERVALS (0 to 12 months published in WHO 2009 Table 5 & 7)
+  // 2-MONTH INTERVALS (0 to 24 months published in WHO 2009 Table 5, 7, 17, 19)
   // --------------------------------------------------------------------------
   const b2m_0 = getOfficialWHOVelocityBenchmark({ daysElapsed: 60, ageMonths: 0.0, sex: 'M' });
   assert(b2m_0.isSupported === true && b2m_0.startAgeMonths === 0 && b2m_0.endAgeMonths === 2, '2-mo: Age 0.0m matches 0-2m row');
@@ -149,12 +149,15 @@ console.log('\nTEST 2: Age-Band Matching & Exact Boundary Cases by Interval Type
   assert(b2m_2.isSupported === true && b2m_2.startAgeMonths === 2 && b2m_2.endAgeMonths === 4, '2-mo: Age 2.0m matches 2-4m row');
 
   const b2m_12 = getOfficialWHOVelocityBenchmark({ daysElapsed: 60, ageMonths: 12.0, sex: 'M' });
-  assert(b2m_12.isSupported === true && b2m_12.startAgeMonths === 10 && b2m_12.endAgeMonths === 12, '2-mo: Exact boundary 12.0m matches 10-12m row');
+  assert(b2m_12.isSupported === true && b2m_12.startAgeMonths === 12 && b2m_12.endAgeMonths === 14, '2-mo: Onset age 12.0m matches 12-14m row (WHO 2009 Table 5 & 17)');
 
-  // Outside 2-month published span (> 12 months)
-  const b2m_12_5 = getOfficialWHOVelocityBenchmark({ daysElapsed: 60, ageMonths: 12.5, sex: 'M' });
-  assert(b2m_12_5.isSupported === false, '2-mo: Age 12.5m returns isSupported: false (no 2-mo table exists > 12m)');
-  assert(b2m_12_5.benchmark === null, '2-mo: Age 12.5m returns benchmark: null (ZERO fallback)');
+  const b2m_22 = getOfficialWHOVelocityBenchmark({ daysElapsed: 60, ageMonths: 22.0, sex: 'M' });
+  assert(b2m_22.isSupported === true && b2m_22.startAgeMonths === 22 && b2m_22.endAgeMonths === 24, '2-mo: Onset age 22.0m matches final 22-24m row');
+
+  // Outside 2-month published span (onset > 22m / age > 24 months)
+  const b2m_23_0 = getOfficialWHOVelocityBenchmark({ daysElapsed: 60, ageMonths: 23.0, sex: 'M' });
+  assert(b2m_23_0.isSupported === false, '2-mo: Onset age 23.0m returns isSupported: false (final 2-mo row is 22-24m)');
+  assert(b2m_23_0.benchmark === null, '2-mo: Onset age 23.0m returns benchmark: null (ZERO fallback)');
 
   // --------------------------------------------------------------------------
   // 3-MONTH INTERVALS (0 to 24 months published in WHO 2009 Table 9 & 11)
@@ -169,7 +172,7 @@ console.log('\nTEST 2: Age-Band Matching & Exact Boundary Cases by Interval Type
   assert(b3m_21.isSupported === true && b3m_21.startAgeMonths === 21 && b3m_21.endAgeMonths === 24, '3-mo: Age 21.0m matches 21-24m row');
 
   const b3m_24_0 = getOfficialWHOVelocityBenchmark({ daysElapsed: 91, ageMonths: 24.0, sex: 'M' });
-  assert(b3m_24_0.isSupported === true && b3m_24_0.startAgeMonths === 21 && b3m_24_0.endAgeMonths === 24, '3-mo: Exact boundary 24.0m matches 21-24m row');
+  assert(b3m_24_0.isSupported === false && b3m_24_0.benchmark === null, '3-mo: Onset age 24.0m returns isSupported: false (final 3-mo row is 21-24m)');
 
   // Outside 3-month published span (> 24 months)
   const b3m_24_1 = getOfficialWHOVelocityBenchmark({ daysElapsed: 91, ageMonths: 24.1, sex: 'M' });
@@ -185,8 +188,11 @@ console.log('\nTEST 2: Age-Band Matching & Exact Boundary Cases by Interval Type
   const b6m_12 = getOfficialWHOVelocityBenchmark({ daysElapsed: 180, ageMonths: 12.0, sex: 'M' });
   assert(b6m_12.isSupported === true && b6m_12.startAgeMonths === 12 && b6m_12.endAgeMonths === 18, '6-mo: Age 12.0m matches 12-18m row');
 
+  const b6m_18 = getOfficialWHOVelocityBenchmark({ daysElapsed: 180, ageMonths: 18.0, sex: 'M' });
+  assert(b6m_18.isSupported === true && b6m_18.startAgeMonths === 18 && b6m_18.endAgeMonths === 24, '6-mo: Onset age 18.0m matches final 18-24m row');
+
   const b6m_24_0 = getOfficialWHOVelocityBenchmark({ daysElapsed: 180, ageMonths: 24.0, sex: 'M' });
-  assert(b6m_24_0.isSupported === true && b6m_24_0.startAgeMonths === 18 && b6m_24_0.endAgeMonths === 24, '6-mo: Exact boundary 24.0m matches 18-24m row');
+  assert(b6m_24_0.isSupported === false && b6m_24_0.benchmark === null, '6-mo: Onset age 24.0m returns isSupported: false (final 6-mo row is 18-24m)');
 
   const b6m_24_1 = getOfficialWHOVelocityBenchmark({ daysElapsed: 180, ageMonths: 24.1, sex: 'M' });
   assert(b6m_24_1.isSupported === false, '6-mo: Age 24.1m returns isSupported: false (> 24 months limit)');
@@ -198,20 +204,20 @@ console.log('\nTEST 2: Age-Band Matching & Exact Boundary Cases by Interval Type
 // ----------------------------------------------------------------------------
 console.log('\nTEST 3: Sex-Specific Differentiation Verification');
 {
-  // Verify Boys vs Girls 1-mo (0-1m)
+  // Verify Boys vs Girls 1-mo (0-1m) against WHO 2009 Table 1 & Table 3 (5th percentile)
   const b = getOfficialWHOVelocityBenchmark({ daysElapsed: 30, ageMonths: 0.5, sex: 'MALE' });
   const g = getOfficialWHOVelocityBenchmark({ daysElapsed: 30, ageMonths: 0.5, sex: 'FEMALE' });
-  assert(b.minWeightIncrementKg === 0.45, 'Boys 0-1m weight increment is 0.45 kg');
-  assert(g.minWeightIncrementKg === 0.40, 'Girls 0-1m weight increment is 0.40 kg');
+  assert(b.minWeightIncrementKg === 0.460, 'Boys 0-1m weight increment is 0.460 kg (WHO 2009 Table 1)');
+  assert(g.minWeightIncrementKg === 0.446, 'Girls 0-1m weight increment is 0.446 kg (WHO 2009 Table 3)');
   assert(b.minWeightIncrementKg !== g.minWeightIncrementKg, 'Boys and Girls have distinct reference values (no unisex consolidation)');
 
-  // Verify Boys vs Girls 3-mo (3-6m)
+  // Verify Boys vs Girls 3-mo (3-6m) against WHO 2009 Table 9, 11, 21, 23 (5th percentile)
   const b3 = getOfficialWHOVelocityBenchmark({ daysElapsed: 91, ageMonths: 3.5, sex: 'MALE' });
   const g3 = getOfficialWHOVelocityBenchmark({ daysElapsed: 91, ageMonths: 3.5, sex: 'FEMALE' });
-  assert(b3.minWeightIncrementKg === 0.80, 'Boys 3-6m weight increment is 0.80 kg');
-  assert(g3.minWeightIncrementKg === 0.72, 'Girls 3-6m weight increment is 0.72 kg');
-  assert(b3.minLengthIncrementCm === 4.2, 'Boys 3-6m length increment is 4.2 cm');
-  assert(g3.minLengthIncrementCm === 4.0, 'Girls 3-6m length increment is 4.0 cm');
+  assert(b3.minWeightIncrementKg === 0.940, 'Boys 3-6m weight increment is 0.940 kg (WHO 2009 Table 9)');
+  assert(g3.minWeightIncrementKg === 0.913, 'Girls 3-6m weight increment is 0.913 kg (WHO 2009 Table 11)');
+  assert(b3.minLengthIncrementCm === 4.4, 'Boys 3-6m length increment is 4.4 cm (WHO 2009 Table 21)');
+  assert(g3.minLengthIncrementCm === 4.2, 'Girls 3-6m length increment is 4.2 cm (WHO 2009 Table 23)');
 }
 
 // ----------------------------------------------------------------------------

@@ -257,20 +257,29 @@ async function main() {
 
   // Spawn Vite Preview on port 4174
   console.log(`Starting Vite preview server on port ${PREVIEW_PORT}...`);
-  const previewProc = spawn('npx.cmd', ['vite', 'preview', '--port', String(PREVIEW_PORT), '--strictPort'], {
+  const previewProc = spawn('npx.cmd', ['vite', 'preview', '--host', '127.0.0.1', '--port', String(PREVIEW_PORT), '--strictPort'], {
     shell: true,
   });
 
   await sleep(2500);
 
+  const chromeProfileDir = path.resolve('scratch', 'chrome_growth_profile');
+  if (!fs.existsSync(chromeProfileDir)) {
+    fs.mkdirSync(chromeProfileDir, { recursive: true });
+  }
+
   // Spawn Chrome Headless
   console.log(`Starting Chrome headless instance on port ${CDP_PORT}...`);
   const chromeProc = spawn(CHROME_PATH, [
     `--remote-debugging-port=${CDP_PORT}`,
+    `--user-data-dir=${chromeProfileDir}`,
+    '--no-sandbox',
     '--headless=new',
     '--disable-gpu',
+    '--no-first-run',
+    '--no-default-browser-check',
     '--window-size=1440,1200',
-    `http://localhost:${PREVIEW_PORT}/login`,
+    `http://127.0.0.1:${PREVIEW_PORT}/login`,
   ]);
 
   await sleep(3000);
@@ -343,7 +352,7 @@ async function main() {
     // Navigate to Child Profile for Aarav Kumar (CHD-UP-24-0101)
     console.log('Navigating to Child Profile CHD-UP-24-0101...');
     await send('Page.navigate', {
-      url: `http://localhost:${PREVIEW_PORT}/children/CHD-UP-24-0101`,
+      url: `http://127.0.0.1:${PREVIEW_PORT}/children/CHD-UP-24-0101`,
     });
 
     await sleep(3000);
